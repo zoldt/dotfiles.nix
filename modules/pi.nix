@@ -1,4 +1,6 @@
-{
+{config, ...}: let
+  inherit (config.flake.modules.homeManager) dotfiles;
+in {
   flake.modules.homeManager.pi =
     # pi addons that read ~/.pi/agent/<name>.json are covered by the ~/.pi link;
     # the rest live under config/pi/packages/<name>, each with a .gitignore that
@@ -10,7 +12,7 @@
     {config, ...}: let
       inherit (config.zoldt.dotfiles) link;
     in {
-      imports = [./_directory.nix];
+      imports = [dotfiles];
       home.file = {
         ".pi".source = link "pi";
         ".pi-lens".source = link "pi/packages/pi-lens";

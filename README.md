@@ -9,6 +9,7 @@ land in this repo instead of the Nix store:
 | `modules.homeManager.nvim` | `~/.config/nvim` (LazyVim) |
 | `modules.homeManager.pi` | `~/.pi`, `~/.pi-lens`, and pi addons' `~/.config` dirs |
 | `modules.homeManager.agents` | `~/.agents` (shared agent skills) |
+| `modules.homeManager.dotfiles` | Nothing; declares `zoldt.dotfiles.*`. The others import it. |
 
 Import each one next to the app it configures.
 
