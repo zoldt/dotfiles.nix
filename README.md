@@ -9,13 +9,11 @@ land in this repo instead of the Nix store:
 | `modules.homeManager.nvim` | `~/.config/nvim` (LazyVim) |
 | `modules.homeManager.pi` | `~/.pi`, `~/.pi-lens`, and pi addons' `~/.config` dirs |
 | `modules.homeManager.agents` | `~/.agents` (shared agent skills) |
-| `modules.homeManager.dotfiles` | Nothing; declares `zoldt.dotfiles.*`. The others import it. |
 
 Import each one next to the app it configures.
 
-The links point into a checkout at `~/.config/dotfiles` (set
-`zoldt.dotfiles.directory` to move it). Only `config/` is needed, so check out
-just that directory before switching:
+The links point into a checkout at `~/.config/dotfiles`. Only `config/` is
+needed, so check out just that directory before switching:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse git@github.com:zoldt/dotfiles.nix.git ~/.config/dotfiles

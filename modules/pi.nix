@@ -1,6 +1,4 @@
-{config, ...}: let
-  inherit (config.flake.modules.homeManager) dotfiles;
-in {
+{
   flake.modules.homeManager.pi =
     # pi addons that read ~/.pi/agent/<name>.json are covered by the ~/.pi link;
     # the rest live under config/pi/packages/<name>, each with a .gitignore that
@@ -10,16 +8,15 @@ in {
     # package (`pi update --extensions`); bili's updater would `npm install -g` a
     # second copy.
     {config, ...}: let
-      inherit (config.zoldt.dotfiles) link;
+      pi = "${config.home.homeDirectory}/.config/dotfiles/config/pi";
     in {
-      imports = [dotfiles];
       home.file = {
-        ".pi".source = link "pi";
-        ".pi-lens".source = link "pi/packages/pi-lens";
+        ".pi".source = config.lib.file.mkOutOfStoreSymlink pi;
+        ".pi-lens".source = config.lib.file.mkOutOfStoreSymlink "${pi}/packages/pi-lens";
       };
       xdg.configFile = {
-        billion-context.source = link "pi/packages/billion-context";
-        ponytail.source = link "pi/packages/ponytail";
+        billion-context.source = config.lib.file.mkOutOfStoreSymlink "${pi}/packages/billion-context";
+        ponytail.source = config.lib.file.mkOutOfStoreSymlink "${pi}/packages/ponytail";
       };
     };
 }

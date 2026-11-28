@@ -1,10 +1,8 @@
-{config, ...}: let
-  inherit (config.flake.modules.homeManager) dotfiles;
-in {
+{
   flake.modules.homeManager.nvim =
     # LazyVim owns ~/.config/nvim/init.lua.
     {config, ...}: {
-      imports = [dotfiles];
-      xdg.configFile.nvim.source = config.zoldt.dotfiles.link "nvim";
+      xdg.configFile.nvim.source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dotfiles/config/nvim";
     };
 }
